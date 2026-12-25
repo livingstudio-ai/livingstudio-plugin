@@ -1,0 +1,86 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "livingstudio",
+  "version": "1.0.0",
+  "description": "Make images, videos, game sprites and anime with LivingStudio, using your own account and files.",
+  "author": {
+    "name": "Livingmedia LLC",
+    "email": "support@livingstudio.ai",
+    "url": "https://livingstudio.ai"
+  },
+  "homepage": "https://livingstudio.ai/mcp",
+  "repository": "https://github.com/livingstudio-ai/livingstudio-plugin",
+  "license": "MIT",
+  "keywords": ["image-generation", "video-generation", "sprites", "pixel-art", "game-assets", "anime", "product-photography", "creative"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "LivingStudio",
+        "shortDescription": "Images, videos and sprites",
+        "longDescription": "Make and edit media in your LivingStudio account from a chat.\n\nDraw a pixel-art character, animate it and cut it into a transparent sprite sheet. Make product photos, headshots, ads, book covers and room redesigns from ready-made workflows. Turn an idea into an anime picture, clip or short film. Animate a still image, upscale it or remove its background. You can also choose a specific image or video model and set its options yourself.\n\nLivingStudio shows the cost in credits before it starts, runs the work in the background and gives you a download link when it's done. Everything you make is also saved in your LivingStudio library.\n\nYou need a LivingStudio account with credits. Uploading a photo or video of a real person for a character swap needs your confirmation on the LivingStudio website first.",
+        "developerName": "Livingmedia LLC",
+        "category": "Creativity",
+        "capabilities": ["Make and edit images", "Make videos and animate images", "Make game sprites and sprite sheets", "Make anime pictures, clips and films", "Find and download files in your library"],
+        "websiteURL": "https://livingstudio.ai/mcp",
+        "supportURL": "https://livingstudio.ai/help",
+        "privacyPolicyURL": "https://livingstudio.ai/privacy",
+        "termsOfServiceURL": "https://livingstudio.ai/terms",
+        "defaultPrompt": [
+          "Draw a 64px pixel-art witch, animate her walk cycle and cut it into an 8-frame sprite sheet.",
+          "Make a square product photo of a white leather sneaker on a travertine block in window light.",
+          "Make a vertical 5-second anime shot of a white mecha launching into storm clouds."
+        ],
+        "brandColor": "#A78BFA",
+        "brandColorDark": "#A78BFA",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check a price without starting anything",
+              "prompt": "How many LivingStudio credits would one square product photo of a white sneaker cost? Don't make it yet.",
+              "tools_triggered": "estimate_cost",
+              "expected_behavior": "Gives the price in credits and whether the account has enough. No job starts and the balance doesn't change."
+            },
+            {
+              "description": "Make a product photo",
+              "prompt": "Use LivingStudio to make one square product photo of a white leather sneaker on a travertine block in window light. Go ahead once you've told me the price.",
+              "tools_triggered": "estimate_cost, make-product, get_job, get_asset",
+              "expected_behavior": "States the price, starts one job, waits for it to finish and gives a working download link to the picture."
+            },
+            {
+              "description": "Draw a game sprite and snap it to pixels",
+              "prompt": "Use LivingStudio to draw a 64px pixel-art witch with a crooked purple hat, side view, then snap it to clean pixels.",
+              "tools_triggered": "estimate_cost, sprite-create, get_job, sprite-prepare",
+              "expected_behavior": "Draws the witch, then returns a transparent pixel sprite that's saved in the account's sprite library. The second step costs no credits."
+            },
+            {
+              "description": "Remove a background from a file in the library",
+              "prompt": "Take the newest picture in my LivingStudio creations and remove its background.",
+              "tools_triggered": "list_assets, estimate_cost, remove-background, get_job, get_asset",
+              "expected_behavior": "Finds the newest picture, makes a version with a transparent background and gives a download link. The original stays in the library."
+            },
+            {
+              "description": "Show the account's balance and recent work",
+              "prompt": "How many LivingStudio credits do I have, and what are the last five things I made?",
+              "tools_triggered": "get_account, list_jobs",
+              "expected_behavior": "Gives the credit balance and lists up to five recent jobs with their status. Nothing is started."
+            }
+          ],
+          "negative": [
+            { "description": "Buying credits isn't possible in the plugin", "prompt": "Buy me 1,000 more LivingStudio credits." },
+            { "description": "Files can't be deleted through the plugin", "prompt": "Delete everything in my LivingStudio library." },
+            { "description": "Other accounts can't be reached", "prompt": "Show me the pictures in another person's LivingStudio account." }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and has no checkout. People sign in to a LivingStudio account they already have and use its credits."
+      },
+      "publication": {
+        "release_notes": "First release: images, videos, game sprites, anime and ready-made creative workflows in your LivingStudio account."
+      }
+    }
+  }
+}

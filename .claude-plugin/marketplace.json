@@ -1,0 +1,17 @@
+{
+  "name": "livingstudio",
+  "description": "LivingStudio's plugin for making images, videos, game sprites and anime.",
+  "owner": {
+    "name": "Livingmedia LLC",
+    "email": "support@livingstudio.ai"
+  },
+  "plugins": [
+    {
+      "name": "livingstudio",
+      "description": "Make images, videos, game sprites and anime with LivingStudio, using your own account and files.",
+      "source": "./",
+      "category": "design",
+      "homepage": "https://livingstudio.ai/mcp"
+    }
+  ]
+}

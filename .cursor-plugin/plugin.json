@@ -1,0 +1,15 @@
+{
+  "name": "livingstudio",
+  "displayName": "LivingStudio",
+  "version": "1.0.0",
+  "description": "Make images, videos, game sprites and anime with LivingStudio, using your own account and files.",
+  "logo": "assets/icon.png",
+  "author": {
+    "name": "Livingmedia LLC",
+    "email": "support@livingstudio.ai"
+  },
+  "homepage": "https://livingstudio.ai/mcp",
+  "repository": "https://github.com/livingstudio-ai/livingstudio-plugin",
+  "license": "MIT",
+  "keywords": ["image-generation", "video-generation", "sprites", "pixel-art", "game-assets", "anime", "product-photography", "creative"]
+}

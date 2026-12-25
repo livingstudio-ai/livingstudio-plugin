@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "livingstudio",
+  "displayName": "LivingStudio",
+  "version": "1.0.0",
+  "description": "Make images, videos, game sprites and anime with LivingStudio, using your own account and files.",
+  "author": {
+    "name": "Livingmedia LLC",
+    "email": "support@livingstudio.ai",
+    "url": "https://livingstudio.ai"
+  },
+  "homepage": "https://livingstudio.ai/mcp",
+  "repository": "https://github.com/livingstudio-ai/livingstudio-plugin",
+  "privacyPolicyUrl": "https://livingstudio.ai/privacy",
+  "license": "MIT",
+  "keywords": ["image-generation", "video-generation", "sprites", "pixel-art", "game-assets", "anime", "product-photography", "creative"],
+  "mcpServers": {
+    "livingstudio": {
+      "type": "http",
+      "url": "https://livingstudio.ai/api/mcp"
+    }
+  }
+}
